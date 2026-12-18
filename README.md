@@ -50,3 +50,9 @@ git commit && git push
 ## Belum
 
 Jadwal piket dan tukar jadwal, riwayat absen bulanan, mode webcam laptop, notifikasi pengajuan ke Discord, ETL ke PostgreSQL.
+
+## Uji
+
+- `node uji/uji-server.js Code.gs`: uji logika server dengan Sheets tiruan.
+- `uji/foto-tampilan.js`: memotret tampilan HP/tablet/laptop dengan Playwright. Di server dijalankan dari `~/.local/share/uji-tampilan` (Chromium dan pustakanya dipasang di folder home, tanpa sudo):
+  `cd ~/.local/share/uji-tampilan && LD_LIBRARY_PATH=$PWD/root/usr/lib/x86_64-linux-gnu FONTCONFIG_FILE=$PWD/fonts.conf node foto.js ~/gusfarm-absen/Index.html <folder>`

@@ -22,7 +22,11 @@
     header { background: var(--primary); color: var(--on-primary); padding: 20px 0 56px; border-radius: 0 0 28px 28px; }
     .atas { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
     .brand { font-size: 14px; opacity: .85; letter-spacing: .02em; }
-    .halo { font-size: 15px; font-weight: 600; }
+    .halo { font-size: 15px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+    .inisial { width: 34px; height: 34px; border-radius: 50%; background: rgba(255,255,255,.22); display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; }
+    .logo { display: flex; align-items: center; gap: 8px; }
+    .logo svg { width: 22px; height: 22px; }
+    .slogan { display: none; }
     .jam { font-size: 44px; font-weight: 700; line-height: 1.1; margin-top: 6px; font-variant-numeric: tabular-nums; }
     .tgl { font-size: 15px; opacity: .9; }
 
@@ -50,12 +54,13 @@
     .dua { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .dua .judul { margin-top: 18px; }
 
+    .form-2kol > .kanan { margin-top: 18px; }
     .pin { letter-spacing: .6em; text-align: center; font-size: 26px; font-weight: 700; }
 
     .segmen { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .segmen button { font: inherit; font-size: 18px; font-weight: 600; padding: 15px 10px; border-radius: 14px; cursor: pointer;
       border: 1.5px solid var(--border); background: #fff; color: var(--fg);
-      display: flex; align-items: center; justify-content: center; gap: 8px; transition: all .15s ease; }
+      display: flex; align-items: center; justify-content: center; gap: 8px; transition: border-color .15s ease; }
     .segmen button.pilih { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
     .segmen svg { width: 22px; height: 22px; }
 
@@ -63,20 +68,27 @@
     .status-hari { display: flex; gap: 8px; margin-bottom: 16px; }
     .status-hari span { flex: 1; background: var(--bg); border-radius: 12px; padding: 8px 12px; font-size: 14px; color: var(--muted); }
     .status-hari b { display: block; font-size: 18px; color: var(--fg); font-variant-numeric: tabular-nums; }
-    .menu { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .menu button { font: inherit; text-align: left; border: 1.5px solid var(--border); background: #fff; color: var(--fg);
-      border-radius: 16px; padding: 16px; cursor: pointer; display: flex; flex-direction: column; gap: 10px; min-height: 112px;
-      transition: all .15s ease; }
+    .menu { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .menu button { font: inherit; text-align: center; border: 1.5px solid var(--border); background: #fff; color: var(--fg);
+      border-radius: 16px; padding: 14px 6px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 8px;
+      transition: border-color .15s ease, background .15s ease; }
     .menu button .ik { width: 44px; height: 44px; border-radius: 12px; background: var(--soft); color: var(--primary);
       display: flex; align-items: center; justify-content: center; flex: none; }
     .menu button .ik svg { width: 24px; height: 24px; }
-    .menu button b { font-size: 17px; }
-    .menu button small { color: var(--muted); font-size: 13px; line-height: 1.3; }
-    .menu button.utama { grid-column: 1 / -1; flex-direction: row; align-items: center; background: var(--primary); color: #fff; border-color: var(--primary); min-height: 0; }
-    .menu button.utama .ik { background: rgba(255,255,255,.2); color: #fff; }
-    .menu button.utama small { color: rgba(255,255,255,.85); }
+    .menu button b { font-size: 15px; line-height: 1.25; }
+    .menu button small { display: none; }
+    .menu button.utama { grid-column: 1 / -1; flex-direction: row; text-align: left; gap: 14px; padding: 18px;
+      background: var(--primary); color: #fff; border-color: var(--primary); }
+    .menu button.utama .ik { width: 52px; height: 52px; background: rgba(255,255,255,.2); color: #fff; }
+    .menu button.utama .ik svg { width: 28px; height: 28px; }
+    .menu button.utama b { font-size: 20px; }
+    .menu button.utama small { display: block; color: rgba(255,255,255,.85); font-size: 14px; }
+    .menu button.utama .panah { margin-left: auto; width: 24px; height: 24px; opacity: .8; }
+    .menu button.utama.selesai { background: var(--soft); color: var(--primary-dark); border-color: var(--soft); }
+    .menu button.utama.selesai .ik { background: #fff; color: var(--primary); }
+    .menu button.utama.selesai small { color: var(--muted); }
 
-    .riwayat { margin-top: 20px; }
+    .riwayat { margin-top: 22px; }
     .riwayat h3 { font-size: 14px; color: var(--muted); margin: 0 0 8px; font-weight: 600; }
     .riwayat ul { list-style: none; margin: 0; padding: 0; }
     .riwayat li { display: flex; justify-content: space-between; gap: 10px; align-items: center; padding: 10px 0; border-top: 1px solid var(--border); font-size: 15px; }
@@ -88,9 +100,10 @@
     .badge.ditolak { background: var(--danger-bg); color: var(--danger); }
     .kosong-teks { color: var(--muted); font-size: 14px; margin: 0; }
 
-    .bawah-menu { display: flex; gap: 10px; margin-top: 20px; }
-    .tombol-teks { flex: 1; font: inherit; font-size: 15px; font-weight: 600; padding: 12px; border-radius: 12px; cursor: pointer;
-      border: 1.5px solid var(--border); background: #fff; color: var(--muted); }
+    .bawah-menu { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--border); }
+    .tombol-teks { font: inherit; font-size: 15px; font-weight: 600; padding: 12px; border-radius: 12px; cursor: pointer;
+      border: 1.5px solid var(--border); background: #fff; color: var(--muted); display: flex; align-items: center; justify-content: center; gap: 8px; }
+    .tombol-teks svg { width: 18px; height: 18px; }
 
     /* Foto */
     .foto { width: 100%; border: 2px dashed var(--border); border-radius: 16px; background: var(--bg); cursor: pointer;
@@ -106,7 +119,7 @@
     .ulang { position: absolute; right: 10px; bottom: 10px; background: rgba(20,83,45,.85); color: #fff; font-size: 14px; padding: 6px 12px; border-radius: 999px; display: none; }
     .foto.ada .ulang { display: block; }
 
-    .lokasi { display: inline-flex; align-items: center; gap: 6px; margin-top: 14px; font-size: 14px; padding: 6px 12px; border-radius: 999px; background: #F1F5F9; color: var(--muted); }
+    .lokasi { display: inline-flex; align-items: center; gap: 6px; margin-top: 14px; margin-bottom: 4px; font-size: 14px; padding: 6px 12px; border-radius: 999px; background: #F1F5F9; color: var(--muted); }
     .lokasi svg { width: 16px; height: 16px; }
     .lokasi.ok { background: var(--soft); color: var(--primary-dark); }
     .info { font-size: 14px; color: var(--muted); margin: 8px 0 0; }
@@ -140,8 +153,10 @@
       header { padding: 28px 0 64px; }
       .jam { font-size: 52px; }
       .card { padding: 26px; }
-      .menu { grid-template-columns: repeat(3, 1fr); }
+      .menu button { padding: 18px 8px; }
+      .menu button small { display: block; color: var(--muted); font-size: 13px; }
       .form-2kol { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; align-items: start; }
+      .form-2kol > .kanan { margin-top: 0; }
       .form-2kol > .kanan > .judul:first-child { margin-top: 0; }
       .form-2kol .foto { aspect-ratio: 3 / 4; }
       .form-2kol .foto.kecil { aspect-ratio: 4 / 3; }
@@ -156,6 +171,8 @@
       .brand { font-size: 16px; }
       .jam { font-size: 84px; margin-top: 12px; }
       .tgl { font-size: 18px; }
+      .halo { order: 3; margin-top: 28px; font-size: 17px; }
+      .slogan { display: block; margin-top: 32px; max-width: 320px; font-size: 15px; opacity: .8; line-height: 1.6; }
       .isi { display: flex; flex-direction: column; justify-content: center; padding: 48px 40px; }
       .isi .wrap { max-width: 820px; padding: 0; margin: 0 auto; width: 100%; }
       .card { margin-top: 0; padding: 32px; }
@@ -173,11 +190,12 @@
   <header>
     <div class="wrap">
       <div class="atas">
-        <div class="brand">Absen Gus Farm</div>
-        <div class="halo" id="halo" hidden></div>
+        <div class="brand logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c4.4 0 7-3.1 7-7.5C19 8.6 15.5 2 12 2S5 8.6 5 14.5C5 18.9 7.6 22 12 22z"/></svg>Absen Gus Farm</div>
+        <div class="halo" id="halo" hidden><span class="inisial" id="inisial"></span><span id="haloNama"></span></div>
       </div>
       <div class="jam" id="jam">--:--</div>
       <div class="tgl" id="tgl"></div>
+      <p class="slogan">Absen, lembur, izin, dan pengajuan alat dalam satu tempat. Jam dicatat oleh server.</p>
     </div>
   </header>
 
@@ -202,9 +220,10 @@
         <span>Pulang<b id="sPulang">–</b></span>
       </div>
       <div class="menu">
-        <button type="button" class="utama" data-buka="absen">
+        <button type="button" class="utama" data-buka="absen" id="hero">
           <span class="ik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
-          <span><b>Absen</b><br><small>Masuk dan pulang kerja</small></span>
+          <span><b id="heroJudul">Absen</b><br><small id="heroTeks">Masuk dan pulang kerja</small></span>
+          <svg class="panah" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
         </button>
         <button type="button" data-buka="lembur">
           <span class="ik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6v6l4 2"/><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></span>
@@ -212,15 +231,11 @@
         </button>
         <button type="button" data-buka="izin">
           <span class="ik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="m9 16 2 2 4-4"/></svg></span>
-          <span><b>Izin / Sakit</b><br><small>Ajukan tidak masuk</small></span>
+          <span><b>Izin / Sakit</b><br><small>Tidak masuk</small></span>
         </button>
         <button type="button" data-buka="alat">
           <span class="ik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span>
-          <span><b>Pengajuan alat</b><br><small>Minta barang atau alat</small></span>
-        </button>
-        <button type="button" data-buka="pin">
-          <span class="ik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
-          <span><b>Ganti PIN</b><br><small>Ubah PIN sendiri</small></span>
+          <span><b>Pengajuan alat</b><br><small>Minta alat kerja</small></span>
         </button>
       </div>
       <div class="riwayat">
@@ -229,7 +244,8 @@
       </div>
       <div class="pesan" hidden></div>
       <div class="bawah-menu">
-        <button type="button" class="tombol-teks" id="keluar">Keluar / ganti orang</button>
+        <button type="button" class="tombol-teks" data-buka="pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Ganti PIN</button>
+        <button type="button" class="tombol-teks" id="keluar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>Keluar</button>
       </div>
     </div>
 
@@ -325,7 +341,7 @@
           <div data-foto="alatFoto" data-capture="environment" data-teks="Ketuk untuk foto barang" data-kecil="1"></div>
         </div>
       </div>
-      <p class="info">Diteruskan ke owner. Bila disetujui, dibeli lewat gudang.</p>
+      <p class="info">Untuk alat kerja (sepatu, sarung tangan, sapu, dll.). Pakan, obat, dan tray lewat gudang. Diteruskan ke owner; bila disetujui, dibeli lewat gudang.</p>
       <div class="pesan" hidden></div>
       <div class="aksi"><button type="button" class="kirim" id="alatKirim">Kirim pengajuan</button></div>
     </div>
@@ -428,7 +444,8 @@
     });
     return {
       nilai: function () { return nilai; },
-      reset: function () { nilai = ''; tombol.forEach(function (x) { x.classList.remove('pilih'); x.setAttribute('aria-pressed', 'false'); }); }
+      reset: function () { nilai = ''; tombol.forEach(function (x) { x.classList.remove('pilih'); x.setAttribute('aria-pressed', 'false'); }); },
+      pilih: function (v) { tombol.forEach(function (x) { if (x.dataset.nilai === v) x.click(); }); }
     };
   }
 
@@ -497,7 +514,12 @@
     tampil('memuat');
     panggil('beranda', [app.token], function (r) {
       app.nama = r.nama;
-      $('halo').textContent = 'Halo, ' + r.nama; $('halo').hidden = false;
+      $('haloNama').textContent = r.nama; $('halo').hidden = false;
+      $('inisial').textContent = r.nama.split(/\s+/).map(function (x) { return x.charAt(0); }).join('').slice(0, 2).toUpperCase();
+      app.saran = !r.hariIni.Masuk ? 'Masuk' : (!r.hariIni.Pulang ? 'Pulang' : '');
+      $('heroJudul').textContent = app.saran ? 'Absen ' + app.saran.toLowerCase() : 'Absen hari ini lengkap';
+      $('heroTeks').textContent = app.saran === 'Masuk' ? 'Belum absen masuk hari ini' : app.saran === 'Pulang' ? 'Sudah masuk jam ' + r.hariIni.Masuk : 'Masuk ' + r.hariIni.Masuk + ' · Pulang ' + r.hariIni.Pulang;
+      $('hero').classList.toggle('selesai', !app.saran);
       $('sMasuk').textContent = r.hariIni.Masuk || '–'; $('sPulang').textContent = r.hariIni.Pulang || '–';
       var ul = $('riwayat'); ul.innerHTML = '';
       if (!r.pengajuan.length) ul.innerHTML = '<li><p class="kosong-teks">Belum ada pengajuan.</p></li>';
@@ -518,7 +540,7 @@
   });
 
   var buka = {
-    absen: function () { absenJenis.reset(); resetFoto('absenFoto'); cekAbsen(); tampil('absen'); cariLokasi(); },
+    absen: function () { absenJenis.reset(); if (app.saran) absenJenis.pilih(app.saran); resetFoto('absenFoto'); cekAbsen(); tampil('absen'); cariLokasi(); },
     lembur: function () {
       $('lemburTgl').value = hariIni(); $('lemburTgl').max = hariIni();
       $('lemburMulai').value = ''; $('lemburSelesai').value = ''; $('lemburAlasan').value = ''; resetFoto('lemburFoto');
