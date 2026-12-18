@@ -1,50 +1,52 @@
-# Aplikasi Absen Gus Farm (tahap 1, simpel)
+# Aplikasi Absen Gus Farm
 
-Draf oleh Fajar (AI IT Dev), 18 Des 2026. Arahan pengelola sistem: Apps Script, akun Google Gus Farm, cukup pilih nama (tanpa PIN), repo terpisah per aplikasi.
+Web app Google Apps Script untuk ABK: login nama + PIN, lalu menu **Absen**, **Lembur**, **Izin / Sakit**, **Pengajuan alat**, **Ganti PIN**. Tampilan menyesuaikan HP, tablet, dan laptop.
 
-## Isi
+Dibangun Fajar (AI IT Dev) atas arahan pengelola sistem, 18 Des 2026. Dasar keputusan: S4 (foto, lokasi, jam server, PIN), S5 (sakit > 1 hari wajib surat dokter), S6 (pengajuan alat ke owner, dibeli lewat Gudang), DT-5 (PIN per ABK), P9 langkah 3 (pengajuan lewat Aplikasi Absen).
+
+## File
 
 | File | Fungsi |
 |---|---|
-| `appsscript.json` | Manifest: zona waktu Asia/Jakarta, V8, web app |
-| `Code.gs` | Server: `setup()`, `doGet()`, `getKaryawan()`, `getStatusHariIni()`, `kirimAbsen()` |
-| `Index.html` | Halaman HP: pilih nama, Masuk/Pulang, foto, lokasi, kirim |
+| `appsscript.json` | Manifest: Asia/Jakarta, V8, web app (Execute as: Me, Anyone) |
+| `Code.gs` | Server: setup, login/sesi, absen, lembur, pengajuan, ganti PIN |
+| `Index.html` | Tampilan: login, menu, form, layar berhasil |
 
-## Alur
+## Sheet (dibuat `setup()`)
 
-1. ABK membuka link web app di HP.
-2. Memilih nama, menekan Masuk atau Pulang, lalu mengambil foto wajah. Foto dikompres di HP (maks 1024 px).
-3. Lokasi diminta dari browser. Bila gagal, absen tetap terkirim dengan `status_lokasi = lokasi tidak terbaca` (keputusan S4).
-4. Server mencatat jam server (Asia/Jakarta), menyimpan foto ke folder Drive "Absen Gus Farm - Foto", lalu menambah baris di sheet `absensi`.
+| Sheet | Isi |
+|---|---|
+| `karyawan` | nama, aktif, **pin_awal** (diisi pengelola), pin_hash, pin_salt, gagal_login, kunci_sampai |
+| `absensi` | id, waktu_server, tanggal, jam, nama, jenis, lat, lng, akurasi_m, status_lokasi, foto_url, perangkat |
+| `lembur` | id, waktu_server, nama, tanggal, jam_mulai, jam_selesai, durasi_jam, alasan, foto_url, **status**, catatan_owner, diputus_waktu |
+| `pengajuan` | id, waktu_server, nama, jenis (izin/sakit/alat/lainnya), tanggal_mulai, tanggal_selesai, jumlah_hari, alasan, barang, jumlah_barang, foto_url, **status**, catatan_owner, diputus_waktu |
+| `sesi` | token_hash, nama, dibuat, terakhir, perangkat, aktif |
 
-Kolom `absensi`: id, waktu_server, tanggal, jam, nama, jenis, lat, lng, akurasi_m, status_lokasi, foto_url, perangkat.
+Foto masuk folder Drive "Absen Gus Farm - Foto".
 
-## Pasang (pengelola sistem, perlu shell)
+## Pengelola sistem
+
+1. **Pertama kali:** jalankan `setup()` di editor, izinkan akses Sheets, Drive, dan pemicu. Boleh dijalankan ulang; kolom baru ditambahkan tanpa menghapus data.
+2. **Tambah ABK:** isi `nama`, `aktif` = TRUE, dan `pin_awal` 4 angka. PIN langsung di-hash dan `pin_awal` dikosongkan. Bila belum, jalankan `hashSemuaPin()`.
+3. **Lupa PIN:** isi `pin_awal` baru di baris orang itu.
+4. **Keluarkan seseorang dari semua HP:** ubah `aktif` di `sesi` menjadi FALSE, atau nonaktifkan karyawannya.
+5. **Persetujuan:** owner mengisi kolom `status` (menunggu/disetujui/ditolak) dan `catatan_owner` di sheet `lembur` dan `pengajuan`. ABK melihat statusnya di menu.
+
+## Keamanan
+
+- PIN dan token sesi hanya disimpan sebagai hash. Salah PIN 5 kali: terkunci 15 menit.
+- Nama pengirim diambil dari sesi di server, bukan dari isian HP. Jam selalu jam server.
+- Spreadsheet dan folder foto berisi data pribadi: bagikan hanya ke owner dan pengelola sistem (docs/divisi/04-sdm.md).
+- Di sebagian browser (mis. Safari iPhone) login di dalam web app bisa terlupa lebih cepat; ABK cukup login ulang.
+
+## Pengembangan
 
 ```bash
-npm i -g @google/clasp
-clasp login                      # pakai akun Google Gus Farm
-mkdir ~/gusfarm-absen && cd ~/gusfarm-absen && git init
-clasp create --type standalone --title "Absen Gus Farm" --rootDir .
-# salin Code.gs, Index.html, appsscript.json dari folder ini (timpa appsscript.json)
-clasp push
+cd ~/gusfarm-absen
+clasp push            # kirim kode ke Apps Script
+git commit && git push
 ```
 
-Lalu di editor Apps Script (`clasp open`):
-1. Jalankan `setup()` sekali dan izinkan akses Sheets dan Drive. Link Spreadsheet muncul di log.
-2. Isi nama ABK di sheet `karyawan`, dengan kolom `aktif` = TRUE.
-3. Deploy, pilih jenis Web app (Execute as: Me, Who has access: Anyone), lalu bagikan link ke ABK.
+## Belum
 
-## Perlu diuji di HP ABK
-
-- Apakah lokasi terbaca dari dalam web app Apps Script (iframe). Ini yang diminta keputusan S4.
-- Apakah kamera depan langsung terbuka (`capture="user"`). Di sebagian HP, galeri yang terbuka.
-
-## Catatan keamanan
-
-- Access "Anyone" berarti siapa pun yang memegang link bisa absen atas nama siapa pun yang terdaftar. Tanpa PIN, pengamannya hanya foto wajah, jam server, dan pencocokan Auditor dengan nama pengisi form harian. PIN bisa ditambahkan di tahap 2.
-- Foto dan lokasi adalah data pribadi. Folder foto dan Sheet jangan dibagikan selain ke owner dan pengelola sistem (docs/divisi/04-sdm.md).
-
-## Tahap 2 (belum)
-
-Piket, pengajuan izin/sakit/alat, rekap kehadiran, PIN, dan ETL ke PostgreSQL (tabel `absensi` di blueprint/01).
+Jadwal piket dan tukar jadwal, riwayat absen bulanan, mode webcam laptop, notifikasi pengajuan ke Discord, ETL ke PostgreSQL.

@@ -4,137 +4,165 @@
   <base target="_top">
   <meta charset="utf-8">
   <style>
-    /* Desain: tema hijau farm (ui-ux-pro-max), font sistem supaya ringan di sinyal lemah */
+    /* Desain: tema hijau farm (ui-ux-pro-max), font sistem supaya ringan di sinyal lemah.
+       Responsif: HP satu kolom, tablet >=768px, laptop >=1024px panel jam di kiri. */
     :root {
       --primary: #15803D; --primary-dark: #14532D; --on-primary: #fff;
       --bg: #F0FDF4; --card: #fff; --fg: #14532D; --muted: #475569;
       --border: #D1E7D8; --soft: #DCFCE7; --danger: #DC2626; --danger-bg: #FEF2F2;
-      --radius: 18px;
+      --amber: #A16207; --amber-bg: #FEF9C3; --radius: 18px;
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body { margin: 0; }
-    body {
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg); color: var(--fg); font-size: 17px; line-height: 1.5;
-      padding-bottom: 110px;
-    }
+    body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+           background: var(--bg); color: var(--fg); font-size: 17px; line-height: 1.5; }
     .wrap { max-width: 480px; margin: 0 auto; padding: 0 16px; }
+    [hidden] { display: none !important; }
 
-    header { background: var(--primary); color: var(--on-primary); padding: 22px 0 56px; border-radius: 0 0 28px 28px; }
+    header { background: var(--primary); color: var(--on-primary); padding: 20px 0 56px; border-radius: 0 0 28px 28px; }
+    .atas { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
     .brand { font-size: 14px; opacity: .85; letter-spacing: .02em; }
+    .halo { font-size: 15px; font-weight: 600; }
     .jam { font-size: 44px; font-weight: 700; line-height: 1.1; margin-top: 6px; font-variant-numeric: tabular-nums; }
     .tgl { font-size: 15px; opacity: .9; }
 
+    .isi { padding-bottom: 24px; }
     .card { background: var(--card); border-radius: var(--radius); padding: 18px; margin-top: -36px;
             box-shadow: 0 6px 24px rgba(20, 83, 45, .08); }
-    .card + .card { margin-top: 14px; }
-    .judul { font-size: 14px; font-weight: 600; color: var(--muted); margin: 0 0 8px; }
-    .judul:not(:first-child) { margin-top: 20px; }
+    .kepala { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; }
+    .kepala h2 { font-size: 20px; margin: 0; }
+    .kembali { border: none; background: var(--bg); color: var(--primary); width: 40px; height: 40px; border-radius: 12px;
+               display: flex; align-items: center; justify-content: center; cursor: pointer; flex: none; }
+    .kembali svg { width: 22px; height: 22px; }
 
-    select {
-      width: 100%; font: inherit; font-size: 18px; color: var(--fg); padding: 14px 44px 14px 14px;
-      border: 1.5px solid var(--border); border-radius: 14px; background: #fff; appearance: none; -webkit-appearance: none;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' stroke='%2315803D' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
-      background-repeat: no-repeat; background-position: right 14px center;
+    .judul { display: block; font-size: 14px; font-weight: 600; color: var(--muted); margin: 18px 0 8px; }
+    .judul:first-child { margin-top: 0; }
+    .opsional { font-weight: 400; }
+    select, input[type=text], input[type=date], input[type=time], input[type=number], input[type=password], textarea {
+      width: 100%; font: inherit; font-size: 18px; color: var(--fg); padding: 13px 14px;
+      border: 1.5px solid var(--border); border-radius: 14px; background: #fff;
     }
-    select:focus-visible, button:focus-visible { outline: 3px solid #86EFAC; outline-offset: 2px; }
+    textarea { min-height: 88px; resize: vertical; font-size: 17px; }
+    select { appearance: none; -webkit-appearance: none; padding-right: 44px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' stroke='%2315803D' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat; background-position: right 14px center; }
+    input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-visible { outline: 3px solid #86EFAC; outline-offset: 2px; }
+    .dua { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .dua .judul { margin-top: 18px; }
 
-    .status { display: flex; gap: 8px; margin-top: 10px; }
-    .status span { flex: 1; background: var(--bg); border-radius: 12px; padding: 8px 10px; font-size: 14px; color: var(--muted); }
-    .status b { display: block; font-size: 17px; color: var(--fg); font-variant-numeric: tabular-nums; }
-    .status:empty { display: none; }
+    .pin { letter-spacing: .6em; text-align: center; font-size: 26px; font-weight: 700; }
 
     .segmen { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .segmen button {
-      font: inherit; font-size: 18px; font-weight: 600; padding: 16px 10px; border-radius: 14px; cursor: pointer;
+    .segmen button { font: inherit; font-size: 18px; font-weight: 600; padding: 15px 10px; border-radius: 14px; cursor: pointer;
       border: 1.5px solid var(--border); background: #fff; color: var(--fg);
-      display: flex; align-items: center; justify-content: center; gap: 8px; transition: all .15s ease;
-    }
+      display: flex; align-items: center; justify-content: center; gap: 8px; transition: all .15s ease; }
     .segmen button.pilih { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
     .segmen svg { width: 22px; height: 22px; }
 
-    .foto {
-      width: 100%; border: 2px dashed var(--border); border-radius: 16px; background: var(--bg); cursor: pointer;
+    /* Menu */
+    .status-hari { display: flex; gap: 8px; margin-bottom: 16px; }
+    .status-hari span { flex: 1; background: var(--bg); border-radius: 12px; padding: 8px 12px; font-size: 14px; color: var(--muted); }
+    .status-hari b { display: block; font-size: 18px; color: var(--fg); font-variant-numeric: tabular-nums; }
+    .menu { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .menu button { font: inherit; text-align: left; border: 1.5px solid var(--border); background: #fff; color: var(--fg);
+      border-radius: 16px; padding: 16px; cursor: pointer; display: flex; flex-direction: column; gap: 10px; min-height: 112px;
+      transition: all .15s ease; }
+    .menu button .ik { width: 44px; height: 44px; border-radius: 12px; background: var(--soft); color: var(--primary);
+      display: flex; align-items: center; justify-content: center; flex: none; }
+    .menu button .ik svg { width: 24px; height: 24px; }
+    .menu button b { font-size: 17px; }
+    .menu button small { color: var(--muted); font-size: 13px; line-height: 1.3; }
+    .menu button.utama { grid-column: 1 / -1; flex-direction: row; align-items: center; background: var(--primary); color: #fff; border-color: var(--primary); min-height: 0; }
+    .menu button.utama .ik { background: rgba(255,255,255,.2); color: #fff; }
+    .menu button.utama small { color: rgba(255,255,255,.85); }
+
+    .riwayat { margin-top: 20px; }
+    .riwayat h3 { font-size: 14px; color: var(--muted); margin: 0 0 8px; font-weight: 600; }
+    .riwayat ul { list-style: none; margin: 0; padding: 0; }
+    .riwayat li { display: flex; justify-content: space-between; gap: 10px; align-items: center; padding: 10px 0; border-top: 1px solid var(--border); font-size: 15px; }
+    .riwayat li:first-child { border-top: none; }
+    .riwayat .ket { color: var(--muted); font-size: 13px; }
+    .badge { font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 999px; white-space: nowrap; }
+    .badge.menunggu { background: var(--amber-bg); color: var(--amber); }
+    .badge.disetujui { background: var(--soft); color: var(--primary-dark); }
+    .badge.ditolak { background: var(--danger-bg); color: var(--danger); }
+    .kosong-teks { color: var(--muted); font-size: 14px; margin: 0; }
+
+    .bawah-menu { display: flex; gap: 10px; margin-top: 20px; }
+    .tombol-teks { flex: 1; font: inherit; font-size: 15px; font-weight: 600; padding: 12px; border-radius: 12px; cursor: pointer;
+      border: 1.5px solid var(--border); background: #fff; color: var(--muted); }
+
+    /* Foto */
+    .foto { width: 100%; border: 2px dashed var(--border); border-radius: 16px; background: var(--bg); cursor: pointer;
       padding: 0; font: inherit; color: var(--primary); overflow: hidden; display: block; position: relative;
-      aspect-ratio: 4 / 3; transition: border-color .15s ease;
-    }
-    .foto:active { border-color: var(--primary); }
-    .foto .kosong { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; font-weight: 600; }
-    .foto .kosong svg { width: 44px; height: 44px; }
+      aspect-ratio: 4 / 3; transition: border-color .15s ease; }
+    .foto.kecil { aspect-ratio: 16 / 7; }
+    .foto .kosong { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font-weight: 600; font-size: 16px; }
+    .foto .kosong svg { width: 40px; height: 40px; }
     .foto img { width: 100%; height: 100%; object-fit: cover; display: none; }
     .foto.ada { border-style: solid; border-color: var(--primary); }
     .foto.ada img { display: block; }
     .foto.ada .kosong { display: none; }
-    .ulang { position: absolute; right: 10px; bottom: 10px; background: rgba(20,83,45,.85); color: #fff;
-             font-size: 14px; padding: 6px 12px; border-radius: 999px; display: none; }
+    .ulang { position: absolute; right: 10px; bottom: 10px; background: rgba(20,83,45,.85); color: #fff; font-size: 14px; padding: 6px 12px; border-radius: 999px; display: none; }
     .foto.ada .ulang { display: block; }
 
-    .lokasi { display: inline-flex; align-items: center; gap: 6px; margin-top: 14px; font-size: 14px;
-              padding: 6px 12px; border-radius: 999px; background: #F1F5F9; color: var(--muted); }
+    .lokasi { display: inline-flex; align-items: center; gap: 6px; margin-top: 14px; font-size: 14px; padding: 6px 12px; border-radius: 999px; background: #F1F5F9; color: var(--muted); }
     .lokasi svg { width: 16px; height: 16px; }
     .lokasi.ok { background: var(--soft); color: var(--primary-dark); }
+    .info { font-size: 14px; color: var(--muted); margin: 8px 0 0; }
 
-    .pesan { margin-top: 14px; padding: 12px 14px; border-radius: 14px; font-size: 15px; display: none; }
-    .pesan.gagal { display: block; background: var(--danger-bg); color: var(--danger); }
+    .pesan { margin-top: 14px; padding: 12px 14px; border-radius: 14px; font-size: 15px; background: var(--danger-bg); color: var(--danger); }
 
-    .bawah { position: fixed; left: 0; right: 0; bottom: 0; padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
-             background: linear-gradient(to top, var(--bg) 70%, rgba(240,253,244,0)); }
-    #kirim {
-      display: block; width: 100%; max-width: 448px; margin: 0 auto; font: inherit; font-size: 19px; font-weight: 700;
-      padding: 17px; border: none; border-radius: 16px; background: var(--primary); color: var(--on-primary); cursor: pointer;
-      box-shadow: 0 8px 20px rgba(21,128,61,.3); transition: background .15s ease, opacity .15s ease;
-    }
-    #kirim:disabled { background: #94A3B8; box-shadow: none; cursor: not-allowed; }
+    .aksi { position: sticky; bottom: 0; padding: 14px 0 calc(6px + env(safe-area-inset-bottom)); margin-top: 8px;
+            background: linear-gradient(to top, #fff 75%, rgba(255,255,255,0)); }
+    .kirim { display: block; width: 100%; font: inherit; font-size: 19px; font-weight: 700; padding: 16px; border: none; border-radius: 16px;
+      background: var(--primary); color: var(--on-primary); cursor: pointer; box-shadow: 0 8px 20px rgba(21,128,61,.28); transition: background .15s ease; }
+    .kirim:disabled { background: #94A3B8; box-shadow: none; cursor: not-allowed; }
 
     /* Layar berhasil */
-    .sukses { position: fixed; inset: 0; background: var(--primary); color: #fff; display: none;
+    .sukses { position: fixed; inset: 0; background: var(--primary); color: #fff; display: none; z-index: 10;
               flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px; }
     .sukses.tampil { display: flex; }
     .sukses .centang { width: 96px; height: 96px; border-radius: 50%; background: rgba(255,255,255,.18); display: flex; align-items: center; justify-content: center; }
     .sukses svg { width: 56px; height: 56px; }
     .sukses h2 { font-size: 26px; margin: 20px 0 4px; }
-    .sukses p { margin: 0; opacity: .9; }
+    .sukses p { margin: 0; opacity: .9; max-width: 340px; }
     .sukses .catatan { margin-top: 8px; font-size: 14px; opacity: .8; }
     .sukses button { margin-top: 28px; font: inherit; font-weight: 600; padding: 14px 32px; border-radius: 14px;
                      border: 2px solid rgba(255,255,255,.7); background: transparent; color: #fff; cursor: pointer; }
 
-    /* Susunan blok: HP satu kolom */
-    .card { display: grid; grid-template-areas: "nama" "absen" "foto" "lokasi"; }
-    .b-nama { grid-area: nama; } .b-absen { grid-area: absen; } .b-foto { grid-area: foto; } .b-lokasi { grid-area: lokasi; }
-    .b-absen .judul, .b-foto .judul { margin-top: 20px; }
-    .info-laptop { display: none; font-size: 13px; color: var(--muted); margin: 8px 0 0; }
+    .memuat { text-align: center; color: var(--muted); padding: 24px 0; }
 
-    /* Tablet: 768px ke atas, dua kolom (isian kiri, foto kanan) */
+    /* Tablet */
     @media (min-width: 768px) {
       body { font-size: 18px; }
       .wrap { max-width: 760px; padding: 0 24px; }
       header { padding: 28px 0 64px; }
       .jam { font-size: 52px; }
-      .card { padding: 26px; column-gap: 28px; grid-template-columns: 1fr 1fr;
-              grid-template-areas: "nama foto" "absen foto" "lokasi foto"; align-items: start; }
-      .b-foto .judul { margin-top: 0; }
-      .foto { aspect-ratio: 3 / 4; }
-      #kirim { max-width: 712px; }
+      .card { padding: 26px; }
+      .menu { grid-template-columns: repeat(3, 1fr); }
+      .form-2kol { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; align-items: start; }
+      .form-2kol > .kanan > .judul:first-child { margin-top: 0; }
+      .form-2kol .foto { aspect-ratio: 3 / 4; }
+      .form-2kol .foto.kecil { aspect-ratio: 4 / 3; }
     }
 
-    /* Laptop: 1024px ke atas, panel jam di kiri, form di kanan */
+    /* Laptop */
     @media (min-width: 1024px) {
-      body { padding-bottom: 0; }
       .app { display: grid; grid-template-columns: minmax(340px, 36%) 1fr; min-height: 100vh; }
       header { border-radius: 0; padding: 48px 40px; display: flex; align-items: center; }
-      header .wrap { padding: 0; margin: 0; }
+      header .wrap { padding: 0; margin: 0; width: 100%; }
+      .atas { flex-direction: column; align-items: flex-start; }
       .brand { font-size: 16px; }
       .jam { font-size: 84px; margin-top: 12px; }
       .tgl { font-size: 18px; }
       .isi { display: flex; flex-direction: column; justify-content: center; padding: 48px 40px; }
       .isi .wrap { max-width: 820px; padding: 0; margin: 0 auto; width: 100%; }
-      .card { margin-top: 0; padding: 32px; column-gap: 36px; }
-      .foto { aspect-ratio: 4 / 3; }
-      .info-laptop { display: block; }
-      .bawah { position: static; background: none; padding: 20px 0 0; max-width: 820px; margin: 0 auto; width: 100%; }
-      #kirim { max-width: none; }
-      .segmen button:hover:not(.pilih), .foto:hover { border-color: var(--primary); }
-      #kirim:hover:not(:disabled) { background: var(--primary-dark); }
+      .card { margin-top: 0; padding: 32px; }
+      .form-2kol .foto { aspect-ratio: 4 / 3; }
+      .aksi { position: static; background: none; }
+      .segmen button:hover:not(.pilih), .menu button:not(.utama):hover, .foto:hover { border-color: var(--primary); }
+      .menu button.utama:hover, .kirim:hover:not(:disabled) { background: var(--primary-dark); }
     }
 
     @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
@@ -144,175 +172,443 @@
 <div class="app">
   <header>
     <div class="wrap">
-      <div class="brand">Absen Gus Farm</div>
+      <div class="atas">
+        <div class="brand">Absen Gus Farm</div>
+        <div class="halo" id="halo" hidden></div>
+      </div>
       <div class="jam" id="jam">--:--</div>
       <div class="tgl" id="tgl"></div>
     </div>
   </header>
 
-  <div class="isi">
-  <main class="wrap">
-    <section class="card">
-      <div class="b-nama">
-      <p class="judul"><label for="nama">Nama</label></p>
-      <select id="nama"><option value="">Memuat…</option></select>
-      <div class="status" id="statusHari"></div>
-      </div>
+  <div class="isi"><main class="wrap"><section class="card">
 
-      <div class="b-absen">
-      <p class="judul">Absen</p>
-      <div class="segmen" role="group" aria-label="Jenis absen">
-        <button type="button" data-jenis="Masuk" aria-pressed="false">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="m10 17 5-5-5-5"/><path d="M15 12H3"/></svg>
-          Masuk
+    <!-- ============ LOGIN ============ -->
+    <div id="v-login" hidden>
+      <div class="kepala"><h2>Masuk</h2></div>
+      <label class="judul" for="loginNama">Nama</label>
+      <select id="loginNama"><option value="">Memuat…</option></select>
+      <label class="judul" for="loginPin">PIN</label>
+      <input type="password" id="loginPin" class="pin" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="••••">
+      <div class="pesan" hidden></div>
+      <div class="aksi"><button type="button" class="kirim" id="loginKirim" disabled>Masuk</button></div>
+      <p class="info">Lupa PIN? Minta pengelola mengatur ulang.</p>
+    </div>
+
+    <!-- ============ MENU ============ -->
+    <div id="v-menu" hidden>
+      <div class="status-hari">
+        <span>Masuk<b id="sMasuk">–</b></span>
+        <span>Pulang<b id="sPulang">–</b></span>
+      </div>
+      <div class="menu">
+        <button type="button" class="utama" data-buka="absen">
+          <span class="ik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+          <span><b>Absen</b><br><small>Masuk dan pulang kerja</small></span>
         </button>
-        <button type="button" data-jenis="Pulang" aria-pressed="false">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>
-          Pulang
+        <button type="button" data-buka="lembur">
+          <span class="ik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6v6l4 2"/><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></span>
+          <span><b>Lembur</b><br><small>Catat jam lembur</small></span>
+        </button>
+        <button type="button" data-buka="izin">
+          <span class="ik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="m9 16 2 2 4-4"/></svg></span>
+          <span><b>Izin / Sakit</b><br><small>Ajukan tidak masuk</small></span>
+        </button>
+        <button type="button" data-buka="alat">
+          <span class="ik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span>
+          <span><b>Pengajuan alat</b><br><small>Minta barang atau alat</small></span>
+        </button>
+        <button type="button" data-buka="pin">
+          <span class="ik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+          <span><b>Ganti PIN</b><br><small>Ubah PIN sendiri</small></span>
         </button>
       </div>
+      <div class="riwayat">
+        <h3>Pengajuan terakhir</h3>
+        <ul id="riwayat"></ul>
       </div>
-
-      <div class="b-foto">
-      <p class="judul">Foto wajah</p>
-      <input type="file" id="fotoInput" accept="image/*" capture="user" hidden>
-      <button type="button" class="foto" id="foto" aria-label="Ambil foto wajah">
-        <span class="kosong">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
-          Ketuk untuk ambil foto
-        </span>
-        <img id="pratinjau" alt="Foto wajah">
-        <span class="ulang">Ulangi foto</span>
-      </button>
-      <p class="info-laptop">Di laptop, pilih file foto atau gunakan kamera bila tersedia.</p>
+      <div class="pesan" hidden></div>
+      <div class="bawah-menu">
+        <button type="button" class="tombol-teks" id="keluar">Keluar / ganti orang</button>
       </div>
+    </div>
 
-      <div class="b-lokasi">
-      <div class="lokasi" id="lokasi">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
-        <span id="lokasiTeks">Mencari lokasi…</span>
+    <!-- ============ ABSEN ============ -->
+    <div id="v-absen" hidden>
+      <div class="kepala"><button type="button" class="kembali" aria-label="Kembali"></button><h2>Absen</h2></div>
+      <div class="form-2kol">
+        <div class="kiri">
+          <span class="judul">Jenis</span>
+          <div class="segmen" id="absenJenis">
+            <button type="button" data-nilai="Masuk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="m10 17 5-5-5-5"/><path d="M15 12H3"/></svg>Masuk</button>
+            <button type="button" data-nilai="Pulang"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>Pulang</button>
+          </div>
+          <div class="lokasi" id="lokasi">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span id="lokasiTeks">Mencari lokasi…</span>
+          </div>
+        </div>
+        <div class="kanan">
+          <span class="judul">Foto wajah</span>
+          <div data-foto="absenFoto" data-capture="user" data-teks="Ketuk untuk ambil foto"></div>
+        </div>
       </div>
+      <div class="pesan" hidden></div>
+      <div class="aksi"><button type="button" class="kirim" id="absenKirim" disabled>Kirim absen</button></div>
+    </div>
 
-      <div class="pesan" id="pesan" role="alert"></div>
+    <!-- ============ LEMBUR ============ -->
+    <div id="v-lembur" hidden>
+      <div class="kepala"><button type="button" class="kembali" aria-label="Kembali"></button><h2>Lembur</h2></div>
+      <div class="form-2kol">
+        <div class="kiri">
+          <label class="judul" for="lemburTgl">Tanggal</label>
+          <input type="date" id="lemburTgl">
+          <div class="dua">
+            <div><label class="judul" for="lemburMulai">Mulai</label><input type="time" id="lemburMulai"></div>
+            <div><label class="judul" for="lemburSelesai">Selesai</label><input type="time" id="lemburSelesai"></div>
+          </div>
+          <label class="judul" for="lemburAlasan">Pekerjaan</label>
+          <textarea id="lemburAlasan" maxlength="500" placeholder="Contoh: bongkar pakan datang sore"></textarea>
+        </div>
+        <div class="kanan">
+          <span class="judul">Foto <span class="opsional">(boleh dikosongkan)</span></span>
+          <div data-foto="lemburFoto" data-capture="environment" data-teks="Ketuk untuk foto bukti" data-kecil="1"></div>
+        </div>
       </div>
-    </section>
-  </main>
+      <p class="info">Lembur dicatat dengan status menunggu. Owner yang memutuskan.</p>
+      <div class="pesan" hidden></div>
+      <div class="aksi"><button type="button" class="kirim" id="lemburKirim">Kirim lembur</button></div>
+    </div>
 
-  <div class="bawah"><button type="button" id="kirim" disabled>Kirim absen</button></div>
-  </div>
+    <!-- ============ IZIN / SAKIT ============ -->
+    <div id="v-izin" hidden>
+      <div class="kepala"><button type="button" class="kembali" aria-label="Kembali"></button><h2>Izin / Sakit</h2></div>
+      <div class="form-2kol">
+        <div class="kiri">
+          <span class="judul">Jenis</span>
+          <div class="segmen" id="izinJenis">
+            <button type="button" data-nilai="izin">Izin</button>
+            <button type="button" data-nilai="sakit">Sakit</button>
+          </div>
+          <div class="dua">
+            <div><label class="judul" for="izinMulai">Dari</label><input type="date" id="izinMulai"></div>
+            <div><label class="judul" for="izinSelesai">Sampai</label><input type="date" id="izinSelesai"></div>
+          </div>
+          <label class="judul" for="izinAlasan">Alasan</label>
+          <textarea id="izinAlasan" maxlength="500"></textarea>
+        </div>
+        <div class="kanan">
+          <span class="judul">Foto bukti <span class="opsional">(boleh dikosongkan)</span></span>
+          <div data-foto="izinFoto" data-capture="environment" data-teks="Ketuk untuk foto surat" data-kecil="1"></div>
+          <p class="info">Sakit lebih dari 1 hari wajib foto surat dokter.</p>
+        </div>
+      </div>
+      <div class="pesan" hidden></div>
+      <div class="aksi"><button type="button" class="kirim" id="izinKirim">Kirim pengajuan</button></div>
+    </div>
+
+    <!-- ============ ALAT ============ -->
+    <div id="v-alat" hidden>
+      <div class="kepala"><button type="button" class="kembali" aria-label="Kembali"></button><h2>Pengajuan alat</h2></div>
+      <div class="form-2kol">
+        <div class="kiri">
+          <label class="judul" for="alatBarang">Barang</label>
+          <input type="text" id="alatBarang" maxlength="200" placeholder="Contoh: sepatu boot">
+          <label class="judul" for="alatJumlah">Jumlah</label>
+          <input type="number" id="alatJumlah" min="1" max="10000" inputmode="numeric" value="1">
+          <label class="judul" for="alatAlasan">Untuk apa</label>
+          <textarea id="alatAlasan" maxlength="500" placeholder="Contoh: yang lama sobek"></textarea>
+        </div>
+        <div class="kanan">
+          <span class="judul">Foto <span class="opsional">(boleh dikosongkan)</span></span>
+          <div data-foto="alatFoto" data-capture="environment" data-teks="Ketuk untuk foto barang" data-kecil="1"></div>
+        </div>
+      </div>
+      <p class="info">Diteruskan ke owner. Bila disetujui, dibeli lewat gudang.</p>
+      <div class="pesan" hidden></div>
+      <div class="aksi"><button type="button" class="kirim" id="alatKirim">Kirim pengajuan</button></div>
+    </div>
+
+    <!-- ============ GANTI PIN ============ -->
+    <div id="v-pin" hidden>
+      <div class="kepala"><button type="button" class="kembali" aria-label="Kembali"></button><h2>Ganti PIN</h2></div>
+      <label class="judul" for="pinLama">PIN lama</label>
+      <input type="password" id="pinLama" class="pin" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off">
+      <label class="judul" for="pinBaru">PIN baru (4 angka)</label>
+      <input type="password" id="pinBaru" class="pin" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off">
+      <label class="judul" for="pinUlang">Ulangi PIN baru</label>
+      <input type="password" id="pinUlang" class="pin" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off">
+      <div class="pesan" hidden></div>
+      <div class="aksi"><button type="button" class="kirim" id="pinKirim">Simpan PIN</button></div>
+    </div>
+
+    <div id="v-memuat" class="memuat">Memuat…</div>
+
+  </section></main></div>
 </div>
 
-  <div class="sukses" id="sukses" role="status">
-    <div class="centang"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></div>
-    <h2 id="suksesJudul">Absen tercatat</h2>
-    <p id="suksesTeks"></p>
-    <p class="catatan" id="suksesCatatan"></p>
-    <button type="button" id="selesai">Selesai</button>
-  </div>
+<div class="sukses" id="sukses" role="status">
+  <div class="centang"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
+  <h2 id="suksesJudul"></h2>
+  <p id="suksesTeks"></p>
+  <p class="catatan" id="suksesCatatan"></p>
+  <button type="button" id="selesai">Kembali ke menu</button>
+</div>
 
 <script>
-  var st = { nama: '', jenis: '', foto: null, mime: 'image/jpeg', lat: null, lng: null, akurasi: null, sibuk: false };
   var $ = function (id) { return document.getElementById(id); };
+  var qsa = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
+  var KUNCI = 'absenGusFarm.token';
+  var app = { token: null, nama: '', view: '' };
   var HARI = ['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
   var BULAN = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+  var LABEL = { izin: 'Izin', sakit: 'Sakit', alat: 'Alat', lainnya: 'Lainnya', lembur: 'Lembur' };
+  var IKON_KEMBALI = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>';
+  var IKON_KAMERA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>';
+
+  function p2(n) { return (n < 10 ? '0' : '') + n; }
+  function hariIni() { var d = new Date(); return d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate()); }
 
   // Jam di layar hanya penunjuk; jam resmi dicatat server.
   function tick() {
-    var d = new Date(), p = function (n) { return (n < 10 ? '0' : '') + n; };
-    $('jam').textContent = p(d.getHours()) + ':' + p(d.getMinutes());
+    var d = new Date();
+    $('jam').textContent = p2(d.getHours()) + ':' + p2(d.getMinutes());
     $('tgl').textContent = HARI[d.getDay()] + ', ' + d.getDate() + ' ' + BULAN[d.getMonth()] + ' ' + d.getFullYear();
   }
   tick(); setInterval(tick, 10000);
 
-  function gagal(teks) { var p = $('pesan'); p.textContent = teks; p.className = 'pesan gagal'; }
-  function bersihPesan() { $('pesan').className = 'pesan'; }
-  function cekSiap() { $('kirim').disabled = st.sibuk || !(st.nama && st.jenis && st.foto); }
+  /* ---------- token sesi (localStorage bisa diblokir di sebagian browser) ---------- */
+  function simpanToken(t) { app.token = t; try { if (t) localStorage.setItem(KUNCI, t); else localStorage.removeItem(KUNCI); } catch (e) {} }
+  function bacaToken() { try { return localStorage.getItem(KUNCI); } catch (e) { return null; } }
 
-  // Daftar nama
-  google.script.run
-    .withSuccessHandler(function (list) {
-      var s = $('nama');
-      s.innerHTML = '<option value="">Pilih nama</option>';
-      list.forEach(function (n) { var o = document.createElement('option'); o.value = n; o.textContent = n; s.appendChild(o); });
-      if (!list.length) gagal('Belum ada nama terdaftar. Hubungi pengelola.');
-    })
-    .withFailureHandler(function (e) { gagal('Gagal memuat nama: ' + e.message); })
-    .getKaryawan();
-
-  function muatStatus() {
-    var box = $('statusHari'); box.innerHTML = '';
-    if (!st.nama) return;
-    google.script.run.withSuccessHandler(function (s) {
-      box.innerHTML = '<span>Masuk<b>' + (s.Masuk || '–') + '</b></span><span>Pulang<b>' + (s.Pulang || '–') + '</b></span>';
-    }).getStatusHariIni(st.nama);
-  }
-  $('nama').addEventListener('change', function () { st.nama = this.value; bersihPesan(); muatStatus(); cekSiap(); });
-
-  Array.prototype.forEach.call(document.querySelectorAll('.segmen button'), function (b) {
-    b.addEventListener('click', function () {
-      st.jenis = b.dataset.jenis;
-      Array.prototype.forEach.call(document.querySelectorAll('.segmen button'), function (x) {
-        x.classList.toggle('pilih', x === b); x.setAttribute('aria-pressed', x === b);
+  /* ---------- panggil server ---------- */
+  function panggil(fn, args, ok, gagal) {
+    var r = google.script.run
+      .withSuccessHandler(ok)
+      .withFailureHandler(function (e) {
+        var m = (e && e.message) || String(e);
+        if (m.indexOf('SESI_HABIS') >= 0) { simpanToken(null); tampilLogin('Sesi berakhir. Silakan masuk lagi.'); return; }
+        if (gagal) gagal(m);
       });
-      cekSiap();
+    r[fn].apply(r, args);
+  }
+
+  /* ---------- pindah layar ---------- */
+  function tampil(v) {
+    qsa('.card > div[id^="v-"]').forEach(function (el) { el.hidden = el.id !== 'v-' + v; });
+    app.view = v;
+    var p = $('v-' + v).querySelector('.pesan'); if (p) p.hidden = true;
+    window.scrollTo(0, 0);
+  }
+  function pesan(teks) {
+    var p = $('v-' + app.view).querySelector('.pesan');
+    if (!p) { alert(teks); return; }
+    p.textContent = teks; p.hidden = false;
+  }
+  qsa('.kembali').forEach(function (b) { b.innerHTML = IKON_KEMBALI; b.addEventListener('click', bukaMenu); });
+
+  function sukses(judul, teks, catatan) {
+    $('suksesJudul').textContent = judul; $('suksesTeks').textContent = teks || ''; $('suksesCatatan').textContent = catatan || '';
+    $('sukses').classList.add('tampil');
+  }
+  $('selesai').addEventListener('click', function () { $('sukses').classList.remove('tampil'); bukaMenu(); });
+
+  /* ---------- tombol pilihan ---------- */
+  function segmen(id, onPilih) {
+    var nilai = '';
+    var tombol = qsa('#' + id + ' button');
+    tombol.forEach(function (b) {
+      b.setAttribute('aria-pressed', 'false');
+      b.addEventListener('click', function () {
+        nilai = b.dataset.nilai;
+        tombol.forEach(function (x) { x.classList.toggle('pilih', x === b); x.setAttribute('aria-pressed', String(x === b)); });
+        if (onPilih) onPilih(nilai);
+      });
+    });
+    return {
+      nilai: function () { return nilai; },
+      reset: function () { nilai = ''; tombol.forEach(function (x) { x.classList.remove('pilih'); x.setAttribute('aria-pressed', 'false'); }); }
+    };
+  }
+
+  /* ---------- foto (kompres ke maks 1024 px, JPEG) ---------- */
+  var foto = {};
+  qsa('[data-foto]').forEach(function (wadah) {
+    var key = wadah.dataset.foto;
+    wadah.outerHTML =
+      '<input type="file" id="' + key + 'In" accept="image/*" capture="' + wadah.dataset.capture + '" hidden>' +
+      '<button type="button" class="foto' + (wadah.dataset.kecil ? ' kecil' : '') + '" id="' + key + '" aria-label="Ambil foto">' +
+      '<span class="kosong">' + IKON_KAMERA + wadah.dataset.teks + '</span><img alt="Foto"><span class="ulang">Ulangi foto</span></button>';
+    foto[key] = null;
+    $(key).addEventListener('click', function () { $(key + 'In').click(); });
+    $(key + 'In').addEventListener('change', function () {
+      var f = this.files && this.files[0]; if (!f) return;
+      var img = new Image(), url = URL.createObjectURL(f);
+      img.onload = function () {
+        var k = Math.min(1, 1024 / Math.max(img.width, img.height));
+        var c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        var d = c.toDataURL('image/jpeg', 0.75);
+        foto[key] = d.split(',')[1];
+        $(key).querySelector('img').src = d; $(key).classList.add('ada');
+        URL.revokeObjectURL(url); cekAbsen();
+      };
+      img.onerror = function () { pesan('Foto tidak bisa dibaca, coba lagi.'); };
+      img.src = url;
     });
   });
+  function resetFoto(key) {
+    foto[key] = null; $(key + 'In').value = ''; $(key).querySelector('img').removeAttribute('src'); $(key).classList.remove('ada');
+  }
 
-  // Foto: kompres ke maks 1024 px, JPEG
-  $('foto').addEventListener('click', function () { $('fotoInput').click(); });
-  $('fotoInput').addEventListener('change', function () {
-    var f = this.files && this.files[0]; if (!f) return;
-    var img = new Image(), url = URL.createObjectURL(f);
-    img.onload = function () {
-      var maks = 1024, w = img.width, h = img.height, k = Math.min(1, maks / Math.max(w, h));
-      var c = document.createElement('canvas'); c.width = Math.round(w * k); c.height = Math.round(h * k);
-      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-      var dataUrl = c.toDataURL('image/jpeg', 0.75);
-      st.foto = dataUrl.split(',')[1]; st.mime = 'image/jpeg';
-      $('pratinjau').src = dataUrl; $('foto').classList.add('ada');
-      URL.revokeObjectURL(url); bersihPesan(); cekSiap();
-    };
-    img.onerror = function () { gagal('Foto tidak bisa dibaca, coba lagi.'); };
-    img.src = url;
+  function sibuk(btn, ya, teksAsli) { btn.disabled = ya; btn.textContent = ya ? 'Mengirim…' : teksAsli; }
+
+  /* ================= LOGIN ================= */
+  function tampilLogin(info) {
+    $('halo').hidden = true;
+    tampil('login');
+    $('loginPin').value = ''; cekLogin();
+    if (info) pesan(info);
+    panggil('getKaryawan', [], function (list) {
+      var s = $('loginNama'), lama = s.value;
+      s.innerHTML = '<option value="">Pilih nama</option>';
+      list.forEach(function (n) { var o = document.createElement('option'); o.value = n; o.textContent = n; s.appendChild(o); });
+      if (lama && list.indexOf(lama) >= 0) s.value = lama;
+      cekLogin();
+      if (!list.length) pesan('Belum ada nama terdaftar. Hubungi pengelola.');
+    }, pesan);
+  }
+  function cekLogin() { $('loginKirim').disabled = !($('loginNama').value && /^\d{4}$/.test($('loginPin').value)); }
+  $('loginNama').addEventListener('change', cekLogin);
+  qsa('input.pin').forEach(function (i) {
+    i.addEventListener('input', function () { this.value = this.value.replace(/\D/g, '').slice(0, 4); if (this.id === 'loginPin') cekLogin(); });
   });
+  $('loginPin').addEventListener('keydown', function (e) { if (e.key === 'Enter' && !$('loginKirim').disabled) $('loginKirim').click(); });
+  $('loginKirim').addEventListener('click', function () {
+    var b = this; sibuk(b, true, 'Masuk');
+    panggil('masuk', [$('loginNama').value, $('loginPin').value, navigator.userAgent], function (r) {
+      simpanToken(r.token); app.nama = r.nama; sibuk(b, false, 'Masuk'); bukaMenu();
+    }, function (m) { sibuk(b, false, 'Masuk'); $('loginPin').value = ''; cekLogin(); pesan(m); });
+  });
+
+  /* ================= MENU ================= */
+  function bukaMenu() {
+    tampil('memuat');
+    panggil('beranda', [app.token], function (r) {
+      app.nama = r.nama;
+      $('halo').textContent = 'Halo, ' + r.nama; $('halo').hidden = false;
+      $('sMasuk').textContent = r.hariIni.Masuk || '–'; $('sPulang').textContent = r.hariIni.Pulang || '–';
+      var ul = $('riwayat'); ul.innerHTML = '';
+      if (!r.pengajuan.length) ul.innerHTML = '<li><p class="kosong-teks">Belum ada pengajuan.</p></li>';
+      r.pengajuan.forEach(function (x) {
+        var li = document.createElement('li'), kiri = document.createElement('div');
+        var j = document.createElement('div'); j.textContent = (LABEL[x.jenis] || x.jenis) + ' · ' + x.ket;
+        var k = document.createElement('div'); k.className = 'ket'; k.textContent = x.tanggal + (x.catatan ? ' · ' + x.catatan : '');
+        kiri.appendChild(j); kiri.appendChild(k);
+        var b = document.createElement('span'); b.className = 'badge ' + x.status; b.textContent = x.status;
+        li.appendChild(kiri); li.appendChild(b); ul.appendChild(li);
+      });
+      tampil('menu');
+    }, function (m) { tampil('menu'); pesan(m); });
+  }
+  $('keluar').addEventListener('click', function () {
+    var t = app.token; simpanToken(null); panggil('keluar', [t], function () {}, function () {});
+    tampilLogin();
+  });
+
+  var buka = {
+    absen: function () { absenJenis.reset(); resetFoto('absenFoto'); cekAbsen(); tampil('absen'); cariLokasi(); },
+    lembur: function () {
+      $('lemburTgl').value = hariIni(); $('lemburTgl').max = hariIni();
+      $('lemburMulai').value = ''; $('lemburSelesai').value = ''; $('lemburAlasan').value = ''; resetFoto('lemburFoto');
+      tampil('lembur');
+    },
+    izin: function () {
+      izinJenis.reset(); $('izinMulai').value = hariIni(); $('izinSelesai').value = hariIni(); $('izinAlasan').value = '';
+      resetFoto('izinFoto'); tampil('izin');
+    },
+    alat: function () { $('alatBarang').value = ''; $('alatJumlah').value = 1; $('alatAlasan').value = ''; resetFoto('alatFoto'); tampil('alat'); },
+    pin: function () { $('pinLama').value = ''; $('pinBaru').value = ''; $('pinUlang').value = ''; tampil('pin'); }
+  };
+  qsa('[data-buka]').forEach(function (b) { b.addEventListener('click', function () { buka[b.dataset.buka](); }); });
+
+  /* ================= ABSEN ================= */
+  var lok = { lat: null, lng: null, akurasi: null };
+  var absenJenis = segmen('absenJenis', cekAbsen);
+  function cekAbsen() { $('absenKirim').disabled = !(absenJenis && absenJenis.nilai() && foto.absenFoto); }
 
   // Lokasi: bila gagal, absen tetap bisa dikirim (keputusan S4)
   function cariLokasi() {
-    var t = $('lokasiTeks');
+    var t = $('lokasiTeks'); $('lokasi').classList.remove('ok'); lok = { lat: null, lng: null, akurasi: null };
     if (!navigator.geolocation) { t.textContent = 'Lokasi tidak didukung, absen tetap bisa'; return; }
+    t.textContent = 'Mencari lokasi…';
     navigator.geolocation.getCurrentPosition(function (p) {
-      st.lat = p.coords.latitude; st.lng = p.coords.longitude; st.akurasi = Math.round(p.coords.accuracy);
-      t.textContent = 'Lokasi terbaca (±' + st.akurasi + ' m)'; $('lokasi').classList.add('ok');
-    }, function () {
-      t.textContent = 'Lokasi tidak terbaca, absen tetap bisa';
-    }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 });
-  }
-  cariLokasi();
-
-  function reset() {
-    st.foto = null; $('fotoInput').value = ''; $('pratinjau').removeAttribute('src'); $('foto').classList.remove('ada');
-    st.sibuk = false; $('kirim').textContent = 'Kirim absen'; cekSiap();
+      lok = { lat: p.coords.latitude, lng: p.coords.longitude, akurasi: Math.round(p.coords.accuracy) };
+      t.textContent = 'Lokasi terbaca (±' + lok.akurasi + ' m)'; $('lokasi').classList.add('ok');
+    }, function () { t.textContent = 'Lokasi tidak terbaca, absen tetap bisa'; },
+    { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 });
   }
 
-  $('kirim').addEventListener('click', function () {
-    st.sibuk = true; cekSiap(); $('kirim').textContent = 'Mengirim…'; bersihPesan();
-    google.script.run
-      .withSuccessHandler(function (r) {
-        $('suksesJudul').textContent = 'Absen ' + st.jenis + ' tercatat';
-        $('suksesTeks').textContent = st.nama + ' · jam ' + r.jam;
-        $('suksesCatatan').textContent = r.statusLokasi === 'ok' ? '' : 'Lokasi tidak terbaca';
-        $('sukses').classList.add('tampil');
-        reset(); muatStatus();
-      })
-      .withFailureHandler(function (e) {
-        gagal('Gagal mengirim: ' + e.message);
-        st.sibuk = false; $('kirim').textContent = 'Kirim absen'; cekSiap();
-      })
-      .kirimAbsen({ nama: st.nama, jenis: st.jenis, fotoBase64: st.foto, fotoMime: st.mime,
-                    lat: st.lat, lng: st.lng, akurasi: st.akurasi, perangkat: navigator.userAgent });
+  $('absenKirim').addEventListener('click', function () {
+    var b = this, jenis = absenJenis.nilai(); sibuk(b, true, 'Kirim absen');
+    panggil('kirimAbsen', [app.token, { jenis: jenis, fotoBase64: foto.absenFoto, fotoMime: 'image/jpeg',
+      lat: lok.lat, lng: lok.lng, akurasi: lok.akurasi, perangkat: navigator.userAgent }], function (r) {
+      sibuk(b, false, 'Kirim absen');
+      sukses('Absen ' + jenis + ' tercatat', app.nama + ' · jam ' + r.jam, r.statusLokasi === 'ok' ? '' : 'Lokasi tidak terbaca');
+    }, function (m) { sibuk(b, false, 'Kirim absen'); cekAbsen(); pesan('Gagal mengirim: ' + m); });
   });
 
-  $('selesai').addEventListener('click', function () { $('sukses').classList.remove('tampil'); });
+  /* ================= LEMBUR ================= */
+  $('lemburKirim').addEventListener('click', function () {
+    var b = this;
+    if (!$('lemburMulai').value || !$('lemburSelesai').value) { pesan('Isi jam mulai dan selesai.'); return; }
+    sibuk(b, true, 'Kirim lembur');
+    panggil('kirimLembur', [app.token, { tanggal: $('lemburTgl').value, mulai: $('lemburMulai').value, selesai: $('lemburSelesai').value,
+      alasan: $('lemburAlasan').value, fotoBase64: foto.lemburFoto, fotoMime: 'image/jpeg' }], function (r) {
+      sibuk(b, false, 'Kirim lembur');
+      sukses('Lembur tercatat', r.durasiJam + ' jam · menunggu persetujuan owner');
+    }, function (m) { sibuk(b, false, 'Kirim lembur'); pesan(m); });
+  });
+
+  /* ================= IZIN / SAKIT ================= */
+  var izinJenis = segmen('izinJenis');
+  $('izinMulai').addEventListener('change', function () { if ($('izinSelesai').value < this.value) $('izinSelesai').value = this.value; });
+  $('izinKirim').addEventListener('click', function () {
+    var b = this, jenis = izinJenis.nilai();
+    if (!jenis) { pesan('Pilih izin atau sakit.'); return; }
+    sibuk(b, true, 'Kirim pengajuan');
+    panggil('kirimPengajuan', [app.token, { jenis: jenis, tanggalMulai: $('izinMulai').value, tanggalSelesai: $('izinSelesai').value,
+      alasan: $('izinAlasan').value, fotoBase64: foto.izinFoto, fotoMime: 'image/jpeg' }], function () {
+      sibuk(b, false, 'Kirim pengajuan');
+      sukses('Pengajuan ' + LABEL[jenis].toLowerCase() + ' terkirim', 'Menunggu persetujuan owner. Statusnya tampil di menu.');
+    }, function (m) { sibuk(b, false, 'Kirim pengajuan'); pesan(m); });
+  });
+
+  /* ================= ALAT ================= */
+  $('alatKirim').addEventListener('click', function () {
+    var b = this; sibuk(b, true, 'Kirim pengajuan');
+    panggil('kirimPengajuan', [app.token, { jenis: 'alat', barang: $('alatBarang').value, jumlahBarang: $('alatJumlah').value,
+      alasan: $('alatAlasan').value, fotoBase64: foto.alatFoto, fotoMime: 'image/jpeg' }], function () {
+      sibuk(b, false, 'Kirim pengajuan');
+      sukses('Pengajuan alat terkirim', 'Menunggu persetujuan owner. Statusnya tampil di menu.');
+    }, function (m) { sibuk(b, false, 'Kirim pengajuan'); pesan(m); });
+  });
+
+  /* ================= GANTI PIN ================= */
+  $('pinKirim').addEventListener('click', function () {
+    var b = this, baru = $('pinBaru').value;
+    if (!/^\d{4}$/.test(baru)) { pesan('PIN baru harus 4 angka.'); return; }
+    if (baru !== $('pinUlang').value) { pesan('Ulangi PIN baru tidak sama.'); return; }
+    sibuk(b, true, 'Simpan PIN');
+    panggil('gantiPin', [app.token, $('pinLama').value, baru], function () {
+      sibuk(b, false, 'Simpan PIN'); sukses('PIN diganti', 'Pakai PIN baru saat masuk berikutnya.');
+    }, function (m) { sibuk(b, false, 'Simpan PIN'); pesan(m); });
+  });
+
+  /* ================= MULAI ================= */
+  app.token = bacaToken();
+  if (app.token) bukaMenu(); else tampilLogin();
 </script>
 </body>
 </html>
