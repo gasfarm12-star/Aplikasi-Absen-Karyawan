@@ -1,0 +1,4 @@
+# Rahasia clasp (login) jangan masuk repo
+.clasprc.json
+node_modules/
+.env

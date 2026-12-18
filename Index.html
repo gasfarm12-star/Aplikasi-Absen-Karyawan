@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <base target="_top">
+  <meta charset="utf-8">
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, sans-serif; margin: 0; padding: 16px; background: #f5f5f0; color: #222; font-size: 18px; }
+    h1 { font-size: 22px; margin: 0 0 12px; }
+    label { display: block; font-weight: 600; margin: 14px 0 6px; }
+    select, button { width: 100%; font-size: 20px; padding: 14px; border-radius: 10px; border: 1px solid #bbb; }
+    .jenis { display: flex; gap: 10px; }
+    .jenis button { background: #fff; }
+    .jenis button.pilih { background: #2e7d32; color: #fff; border-color: #2e7d32; }
+    #ambilFoto { background: #fff; }
+    #pratinjau { display: none; width: 100%; max-height: 320px; object-fit: contain; margin-top: 10px; border-radius: 10px; background: #ddd; }
+    #kirim { background: #1565c0; color: #fff; border: none; margin-top: 20px; font-weight: 700; }
+    #kirim:disabled { background: #9e9e9e; }
+    .info { font-size: 15px; color: #555; margin-top: 6px; }
+    #pesan { margin-top: 16px; padding: 12px; border-radius: 10px; display: none; }
+    #pesan.ok { display: block; background: #e8f5e9; color: #1b5e20; }
+    #pesan.gagal { display: block; background: #ffebee; color: #b71c1c; }
+  </style>
+</head>
+<body>
+  <h1>Absen Gus Farm</h1>
+
+  <label for="nama">Nama</label>
+  <select id="nama"><option value="">Memuat…</option></select>
+  <div class="info" id="statusHari"></div>
+
+  <label>Absen</label>
+  <div class="jenis">
+    <button type="button" data-jenis="Masuk">Masuk</button>
+    <button type="button" data-jenis="Pulang">Pulang</button>
+  </div>
+
+  <label>Foto wajah</label>
+  <input type="file" id="foto" accept="image/*" capture="user" hidden>
+  <button type="button" id="ambilFoto">📷 Ambil foto</button>
+  <img id="pratinjau" alt="Foto">
+
+  <div class="info" id="lokasiInfo">Lokasi: mencari…</div>
+
+  <button type="button" id="kirim" disabled>Kirim absen</button>
+  <div id="pesan"></div>
+
+<script>
+  var st = { nama: '', jenis: '', foto: null, mime: 'image/jpeg', lat: null, lng: null, akurasi: null, sibuk: false };
+  var $ = function (id) { return document.getElementById(id); };
+
+  function pesan(teks, ok) { var p = $('pesan'); p.textContent = teks; p.className = ok ? 'ok' : 'gagal'; }
+  function cekSiap() { $('kirim').disabled = st.sibuk || !(st.nama && st.jenis && st.foto); }
+
+  // Daftar nama
+  google.script.run
+    .withSuccessHandler(function (list) {
+      var s = $('nama');
+      s.innerHTML = '<option value="">— pilih nama —</option>';
+      list.forEach(function (n) { var o = document.createElement('option'); o.value = n; o.textContent = n; s.appendChild(o); });
+      if (!list.length) pesan('Belum ada nama terdaftar. Hubungi pengelola.', false);
+    })
+    .withFailureHandler(function (e) { pesan('Gagal memuat nama: ' + e.message, false); })
+    .getKaryawan();
+
+  $('nama').addEventListener('change', function () {
+    st.nama = this.value; $('statusHari').textContent = ''; cekSiap();
+    if (!st.nama) return;
+    google.script.run.withSuccessHandler(function (s) {
+      $('statusHari').textContent = 'Hari ini: Masuk ' + (s.Masuk || '–') + ' · Pulang ' + (s.Pulang || '–');
+    }).getStatusHariIni(st.nama);
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll('.jenis button'), function (b) {
+    b.addEventListener('click', function () {
+      st.jenis = b.dataset.jenis;
+      Array.prototype.forEach.call(document.querySelectorAll('.jenis button'), function (x) { x.classList.toggle('pilih', x === b); });
+      cekSiap();
+    });
+  });
+
+  // Foto: kompres ke maks 1024 px, JPEG
+  $('ambilFoto').addEventListener('click', function () { $('foto').click(); });
+  $('foto').addEventListener('change', function () {
+    var f = this.files && this.files[0]; if (!f) return;
+    var img = new Image(), url = URL.createObjectURL(f);
+    img.onload = function () {
+      var maks = 1024, w = img.width, h = img.height, k = Math.min(1, maks / Math.max(w, h));
+      var c = document.createElement('canvas'); c.width = Math.round(w * k); c.height = Math.round(h * k);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      var dataUrl = c.toDataURL('image/jpeg', 0.75);
+      st.foto = dataUrl.split(',')[1]; st.mime = 'image/jpeg';
+      $('pratinjau').src = dataUrl; $('pratinjau').style.display = 'block';
+      $('ambilFoto').textContent = '📷 Ulangi foto';
+      URL.revokeObjectURL(url); cekSiap();
+    };
+    img.onerror = function () { pesan('Foto tidak bisa dibaca, coba lagi.', false); };
+    img.src = url;
+  });
+
+  // Lokasi: bila gagal, absen tetap bisa dikirim (keputusan S4)
+  function cariLokasi() {
+    if (!navigator.geolocation) { $('lokasiInfo').textContent = 'Lokasi: tidak didukung (absen tetap bisa dikirim)'; return; }
+    navigator.geolocation.getCurrentPosition(function (p) {
+      st.lat = p.coords.latitude; st.lng = p.coords.longitude; st.akurasi = Math.round(p.coords.accuracy);
+      $('lokasiInfo').textContent = 'Lokasi: terbaca (±' + st.akurasi + ' m)';
+    }, function () {
+      $('lokasiInfo').textContent = 'Lokasi: tidak terbaca (absen tetap bisa dikirim)';
+    }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 });
+  }
+  cariLokasi();
+
+  $('kirim').addEventListener('click', function () {
+    st.sibuk = true; cekSiap(); $('kirim').textContent = 'Mengirim…';
+    google.script.run
+      .withSuccessHandler(function (r) {
+        pesan('Absen ' + st.jenis + ' tercatat jam ' + r.jam + '.' + (r.statusLokasi === 'ok' ? '' : ' (Lokasi tidak terbaca)'), true);
+        st.foto = null; $('pratinjau').style.display = 'none'; $('ambilFoto').textContent = '📷 Ambil foto'; $('foto').value = '';
+        st.sibuk = false; $('kirim').textContent = 'Kirim absen'; cekSiap();
+        $('nama').dispatchEvent(new Event('change'));
+      })
+      .withFailureHandler(function (e) {
+        pesan('Gagal: ' + e.message, false);
+        st.sibuk = false; $('kirim').textContent = 'Kirim absen'; cekSiap();
+      })
+      .kirimAbsen({ nama: st.nama, jenis: st.jenis, fotoBase64: st.foto, fotoMime: st.mime,
+                    lat: st.lat, lng: st.lng, akurasi: st.akurasi, perangkat: navigator.userAgent });
+  });
+</script>
+</body>
+</html>
