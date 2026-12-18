@@ -98,10 +98,50 @@
     .sukses button { margin-top: 28px; font: inherit; font-weight: 600; padding: 14px 32px; border-radius: 14px;
                      border: 2px solid rgba(255,255,255,.7); background: transparent; color: #fff; cursor: pointer; }
 
+    /* Susunan blok: HP satu kolom */
+    .card { display: grid; grid-template-areas: "nama" "absen" "foto" "lokasi"; }
+    .b-nama { grid-area: nama; } .b-absen { grid-area: absen; } .b-foto { grid-area: foto; } .b-lokasi { grid-area: lokasi; }
+    .b-absen .judul, .b-foto .judul { margin-top: 20px; }
+    .info-laptop { display: none; font-size: 13px; color: var(--muted); margin: 8px 0 0; }
+
+    /* Tablet: 768px ke atas, dua kolom (isian kiri, foto kanan) */
+    @media (min-width: 768px) {
+      body { font-size: 18px; }
+      .wrap { max-width: 760px; padding: 0 24px; }
+      header { padding: 28px 0 64px; }
+      .jam { font-size: 52px; }
+      .card { padding: 26px; column-gap: 28px; grid-template-columns: 1fr 1fr;
+              grid-template-areas: "nama foto" "absen foto" "lokasi foto"; align-items: start; }
+      .b-foto .judul { margin-top: 0; }
+      .foto { aspect-ratio: 3 / 4; }
+      #kirim { max-width: 712px; }
+    }
+
+    /* Laptop: 1024px ke atas, panel jam di kiri, form di kanan */
+    @media (min-width: 1024px) {
+      body { padding-bottom: 0; }
+      .app { display: grid; grid-template-columns: minmax(340px, 36%) 1fr; min-height: 100vh; }
+      header { border-radius: 0; padding: 48px 40px; display: flex; align-items: center; }
+      header .wrap { padding: 0; margin: 0; }
+      .brand { font-size: 16px; }
+      .jam { font-size: 84px; margin-top: 12px; }
+      .tgl { font-size: 18px; }
+      .isi { display: flex; flex-direction: column; justify-content: center; padding: 48px 40px; }
+      .isi .wrap { max-width: 820px; padding: 0; margin: 0 auto; width: 100%; }
+      .card { margin-top: 0; padding: 32px; column-gap: 36px; }
+      .foto { aspect-ratio: 4 / 3; }
+      .info-laptop { display: block; }
+      .bawah { position: static; background: none; padding: 20px 0 0; max-width: 820px; margin: 0 auto; width: 100%; }
+      #kirim { max-width: none; }
+      .segmen button:hover:not(.pilih), .foto:hover { border-color: var(--primary); }
+      #kirim:hover:not(:disabled) { background: var(--primary-dark); }
+    }
+
     @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
   </style>
 </head>
 <body>
+<div class="app">
   <header>
     <div class="wrap">
       <div class="brand">Absen Gus Farm</div>
@@ -110,12 +150,16 @@
     </div>
   </header>
 
+  <div class="isi">
   <main class="wrap">
     <section class="card">
+      <div class="b-nama">
       <p class="judul"><label for="nama">Nama</label></p>
       <select id="nama"><option value="">Memuat…</option></select>
       <div class="status" id="statusHari"></div>
+      </div>
 
+      <div class="b-absen">
       <p class="judul">Absen</p>
       <div class="segmen" role="group" aria-label="Jenis absen">
         <button type="button" data-jenis="Masuk" aria-pressed="false">
@@ -127,7 +171,9 @@
           Pulang
         </button>
       </div>
+      </div>
 
+      <div class="b-foto">
       <p class="judul">Foto wajah</p>
       <input type="file" id="fotoInput" accept="image/*" capture="user" hidden>
       <button type="button" class="foto" id="foto" aria-label="Ambil foto wajah">
@@ -138,17 +184,23 @@
         <img id="pratinjau" alt="Foto wajah">
         <span class="ulang">Ulangi foto</span>
       </button>
+      <p class="info-laptop">Di laptop, pilih file foto atau gunakan kamera bila tersedia.</p>
+      </div>
 
+      <div class="b-lokasi">
       <div class="lokasi" id="lokasi">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
         <span id="lokasiTeks">Mencari lokasi…</span>
       </div>
 
       <div class="pesan" id="pesan" role="alert"></div>
+      </div>
     </section>
   </main>
 
   <div class="bawah"><button type="button" id="kirim" disabled>Kirim absen</button></div>
+  </div>
+</div>
 
   <div class="sukses" id="sukses" role="status">
     <div class="centang"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></div>
